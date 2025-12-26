@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Music Player 🎶</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(#fde7f3,#e8f0ff);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:350px;
+  background:#fff;
+  border-radius:26px;
+  padding:20px;
+  box-shadow:0 0 25px rgba(255,182,193,.8);
+  border:3px solid #ffc0d9;
+}
+
+h2{ text-align:center; margin-bottom:14px; }
+
+.player-box{
+  background:#fdf6fa;
+  border-radius:22px;
+  padding:15px;
+  border:2px solid #ffd1e8;
+}
+
+.cover{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:16px;
+  margin-bottom:12px;
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+
+.playlist{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:12px 0;
+}
+
+.playlist button{
+  padding:8px 14px;
+  border-radius:14px;
+  border:none;
+  background:#f3d6f7;
+  cursor:pointer;
+}
+
+.now-playing{
+  text-align:center;
+  font-size:13px;
+  color:#555;
+  margin-top:8px;
+}
+
+.controls{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+.controls button{
+  width:45%;
+  padding:12px;
+  border-radius:16px;
+  border:none;
+  background:#f7a7c3;
+  font-weight:bold;
+}
+
+.menu{ margin-top:14px; }
+.menu button{
+  width:100%;
+  padding:12px;
+  border-radius:16px;
+  border:none;
+  background:#b5ccff;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎶 Music Player</h2>
+
+  <div class="player-box">
+    <img id="cover" src="gmbr.jpg" class="cover">
+
+    <audio id="audio" controls style="width:100%"></audio>
+
+    <div class="playlist">
+     
+    </div>
+
+    <div class="now-playing" id="nowPlaying">
+      Now Playing: Love Songs Collection ❤️
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevSong()">KEMBALI</button>
+    <button onclick="nextSong()">SELANJUTNYA</button>
+  </div>
+
+  <div class="menu">
+    <button onclick="backMenu()">BACK TO MENU 🎮</button>
+  </div>
+</div>
+
+<script>
+const playlists = [
+  [
+    {
+      title:"Best Part",
+      file:"music/best part.mp3",
+      cover:"bp.jpg"
+    },
+    {
+      title:"Sempurna",
+      file:"music/sempurna.mp3",
+      cover:"sem.jpg"
+    },
+    {
+      title:"Rewrite The Stars",
+      file:"music/Rewrite The Starss.mp3",
+      cover:"rts.jpg"
+    },
+    {
+      title:"Our Song",
+      file:"music/sempurna.mp3",
+      cover:"images/cover4.jpg"
+    }
+  ]
+];
+
+let p = 0, s = 0;
+const audio = document.getElementById("audio");
+const now = document.getElementById("nowPlaying");
+const cover = document.getElementById("cover");
+
+function loadSong(){
+  const song = playlists[p][s];
+  audio.src = song.file;
+  cover.src = song.cover;
+  now.innerText = "Now Playing: " + song.title + " ❤️";
+  audio.play();
+}
+
+function changePlaylist(index){ p=index; s=0; loadSong(); }
+function nextSong(){ s=(s+1)%playlists[p].length; loadSong(); }
+function prevSong(){ s=(s-1+playlists[p].length)%playlists[p].length; loadSong(); }
+function backMenu(){ window.location.href="gameboy.html"; }
+
+</script>
+
+</body>
+</html>
